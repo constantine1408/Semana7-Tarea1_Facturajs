@@ -103,5 +103,5 @@ También probé el sistema desde el navegador. Antes de entregar revisé cómo f
 
 ### Actividades desarrolladas con apoyo de inteligencia artificial
 
-La publicación del proyecto en GitHub y algunas pruebas que hicimos en conjunto: la ejecución de las pruebas unitarias en mi equipo y la generación de una factura de ejemplo con datos que yo proporcioné.
+La publicación del proyecto en GitHub y algunas pruebas que hicimos en conjunto: la ejecución de las pruebas unitarias en mi equipo y la generación de una factura de ejemplo
 
