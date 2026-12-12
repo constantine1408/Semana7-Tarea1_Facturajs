@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador de facturas | Semana 7</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Generador de facturas</h1>
+    <p>Reporte de factura en JavaScript con PDF · Semana 7, Tarea 1</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel formulario" aria-labelledby="t-form">
+      <div class="panel__titulo">
+        <h2 id="t-form">Nueva factura</h2>
+        <button type="button" class="boton boton--suave" id="btn-ejemplo">Cargar datos de ejemplo</button>
+      </div>
+
+      <div id="errores" class="aviso aviso--error" role="alert" hidden></div>
+      <div id="exito" class="aviso aviso--ok" role="status" hidden></div>
+
+      <form id="form-factura" novalidate>
+        <fieldset>
+          <legend>Cliente</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="nombre">Nombre o razón social</label>
+              <input id="nombre" autocomplete="off" maxlength="120">
+            </div>
+            <div class="campo">
+              <label for="identificacion">Cédula o RUC</label>
+              <input id="identificacion" inputmode="numeric" autocomplete="off" maxlength="13">
+            </div>
+            <div class="campo">
+              <label for="direccion">Dirección</label>
+              <input id="direccion" autocomplete="off" maxlength="150">
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" inputmode="tel" autocomplete="off" maxlength="15">
+            </div>
+            <div class="campo campo--ancho">
+              <label for="correo">Correo</label>
+              <input id="correo" type="email" autocomplete="off" maxlength="120">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Productos</legend>
+          <div class="tabla-scroll">
+            <table class="lineas" aria-label="Productos de la factura">
+              <thead>
+                <tr>
+                  <th scope="col">Producto</th>
+                  <th scope="col">Cant.</th>
+                  <th scope="col">P. unitario</th>
+                  <th scope="col">Descuento ($)</th>
+                  <th scope="col">Subtotal</th>
+                  <th scope="col"><span class="solo-lectores">Quitar</span></th>
+                </tr>
+              </thead>
+              <tbody id="lineas"></tbody>
+            </table>
+          </div>
+          <button type="button" class="boton boton--suave" id="btn-agregar">Agregar producto</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pago</legend>
+          <div class="rejilla">
+            <div class="campo campo--ancho">
+              <label for="forma-pago">Forma de pago</label>
+              <select id="forma-pago"></select>
+            </div>
+            <div class="campo">
+              <label for="plazo">Plazo (días)</label>
+              <input id="plazo" type="number" min="0" step="1" value="0">
+            </div>
+            <div class="campo">
+              <label for="propina">Propina ($)</label>
+              <input id="propina" type="number" min="0" step="0.01" value="0">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button type="submit" class="boton boton--primario" id="btn-generar">Generar factura en PDF</button>
+          <button type="button" class="boton" id="btn-imprimir">Imprimir vista previa</button>
+          <button type="button" class="boton boton--suave" id="btn-limpiar">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="t-previa">
+      <h2 id="t-previa">Vista previa</h2>
+      <div id="vista-factura" class="vista"></div>
+    </section>
+
+    <section class="panel panel--ancho" aria-labelledby="t-historial">
+      <h2 id="t-historial">Facturas emitidas</h2>
+      <p id="historial-vacio" class="nota">Todavía no ha emitido facturas desde este navegador.</p>
+      <div class="tabla-scroll">
+        <table class="historial" id="tabla-historial" aria-label="Facturas emitidas" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Número</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Cliente</th>
+              <th scope="col">Total</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="historial"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="js/calculos.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/factura.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

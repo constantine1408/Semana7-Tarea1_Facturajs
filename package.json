@@ -1,0 +1,13 @@
+{
+  "name": "factura-js",
+  "version": "1.0.0",
+  "description": "Generador de reportes de factura en JavaScript (Semana 7, Tarea 1)",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "ejemplo": "node tests/generar-ejemplo.js"
+  },
+  "devDependencies": {
+    "jspdf": "^4.0.0"
+  }
+}
