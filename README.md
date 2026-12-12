@@ -24,6 +24,13 @@ No hace falta servidor, base de datos ni internet. Abra `index.html` con doble c
 
 La numeración sigue desde 001-001-000000001 y se guarda en el navegador. Si borra los datos del sitio, vuelve a empezar.
 
+### Facturas de ejemplo
+
+PDF generados con el mismo código de la aplicación (los datos de los clientes son ficticios):
+
+- [Factura 001-001-000000001](docs/ejemplo/Factura-001-001-000000001.pdf): datos de ejemplo de la aplicación, pago por transferencia, total $102.41.
+- [Factura 001-001-000000002](docs/ejemplo/Factura-001-001-000000002.pdf): cliente Edwin Sánchez, pago en efectivo, total $75.78.
+
 ## Cómo se calcula
 
 El dinero se maneja en centavos enteros. En JavaScript `0.1 + 0.2` da `0.30000000000000004`, y una factura no puede arrastrar esa diferencia. Los precios se convierten a centavos al entrar y se vuelven a dólares solo al mostrarlos.
